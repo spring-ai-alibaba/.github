@@ -1,42 +1,36 @@
-# Agentic Framework for Java
+# Spring AI Alibaba
 
-> **Provides everything from ReactAgent to complex Multi Agent, Workflow with graph-based orchestration.**  
+Build Java agents and stateful workflows with Spring AI and Spring Boot. Start with `ReactAgent` for an agent that calls tools, or use Graph Core directly when your application needs explicit control over state, branching, and checkpoints.
 
-📜 [official documentation](https://java2ai.com/)
+## Run your first agent
 
----
+The [Chatbot example](https://github.com/spring-ai-alibaba/examples/tree/main/framework-examples/chatbot) runs a `ReactAgent` with an embedded chat UI. It uses published Maven dependencies. With JDK 17 or later, Maven, and a DashScope API key set in `AI_DASHSCOPE_API_KEY`, run:
 
-## Overview
+```sh
+git clone https://github.com/spring-ai-alibaba/examples.git
+cd examples
+mvn -f framework-examples/chatbot/pom.xml spring-boot:run
+```
 
-🚀 Spring AI Alibaba is dedicated to providing a framework and ecosystem for Java developers to build, orchestrate, and deploy AI agents.
+Open `http://localhost:8080/chatui/index.html` to chat. To add an agent to your own application, follow the [quick start](https://java2ai.com/en/docs/quick-start/) and [version guide](https://java2ai.com/en/docs/versions/).
 
-## Spring AI Alibaba's Ecosystem
+## Find the right repository
 
- Projects | Description | Usage Guide
-  --- | --- | ---
-| [Spring AI Alibaba Agent Framework](https://github.com/alibaba/spring-ai-alibaba/tree/main/spring-ai-alibaba-agent-framework) |  🚀 Framework for building agent and multi-agent applications, with embedded context engineering support.  | Focus on Agent building, using </br> - Graph as the runtime </br> - Spring AI as the LLM model. 
-| [Spring AI Alibaba Graph](https://github.com/alibaba/spring-ai-alibaba/tree/main/spring-ai-alibaba-graph-core) | A low-level orchestration framework and runtime for building, managing, and deploying long-running, stateful agents. | For advanced use cases that need more control over the Agent or Multi-agent process.
-| [Spring AI Alibaba Admin](https://github.com/spring-ai-alibaba/spring-ai-alibaba-admin) |  Local visualization toolkit for the development of agent applications, supporting project management, runtime visualization, tracing, and agent evaluation. | Visualized tool for agents built with Agent Framework or Graph.
-| [Spring AI Extensions](https://github.com/spring-ai-alibaba/spring-ai-extensions) | Extended implementations for Spring AI core concepts, including DashScopeChatModel, MCP registry, etc. |  Extension for Spring AI, providing basic abstraction for building LLM applications, for example, model, tool, mcp, vector store, etc.
+| I want to… | Repository | What I’ll find |
+| --- | --- | --- |
+| Build an agent or coordinate several agents | [agent-framework](https://github.com/spring-ai-alibaba/agent-framework) | `ReactAgent`, tools, context management, and sequential or parallel agents. Agent Framework runs on Graph Core. |
+| Define a workflow node by node | [graph-core](https://github.com/spring-ai-alibaba/graph-core) | `StateGraph`, conditional edges, streaming, and checkpoints for pausing and resuming execution. |
+| Give users a browser interface to chat with an agent | [studio-chat-ui](https://github.com/spring-ai-alibaba/studio-chat-ui) | The embedded Spring Boot chat UI and its standalone frontend. The embedded Maven artifact is `spring-ai-alibaba-studio`. |
+| Trace runs and evaluate agent responses | [spring-ai-alibaba-admin](https://github.com/spring-ai-alibaba/spring-ai-alibaba-admin) | The Admin console and backend for tracing, prompt management, datasets, and evaluation experiments. |
+| Connect a model or integrate a vector store | [spring-ai-extensions](https://github.com/spring-ai-alibaba/spring-ai-extensions) | Spring AI integrations, including DashScope models, document readers, vector stores, and MCP support. |
+| Learn from a working application | [examples](https://github.com/spring-ai-alibaba/examples) | Start in [framework-examples/](https://github.com/spring-ai-alibaba/examples/tree/main/framework-examples) for agents, handoffs, RAG, and workflows. The other top-level directories contain the broader Spring AI Alibaba example collection. |
 
-## High-level Architecture
+## Releases and the main repository
 
-<p align="center">
-    <img src="./saa-architecture.jpg" alt="architecture" style="width: auto; height: 700px" />
-</p>
+[alibaba/spring-ai-alibaba](https://github.com/alibaba/spring-ai-alibaba) hosts the Spring AI Alibaba BOM, Spring Boot starters, and [release notes](https://github.com/alibaba/spring-ai-alibaba/releases). Its source tree also retains the original framework, UI, Admin, and example directories. For component source, build instructions, or a component-specific contribution, use the corresponding repository above.
 
-## More Projects
- Repository | Description | ⭐
-  --- | --- | ---
-| [Spring AI Alibaba Agent Framework](https://github.com/alibaba/spring-ai-alibaba/tree/main/spring-ai-alibaba-agent-framework) |  🚀 Framework for building agent and multi-agent applications, with embedded context engineering support.  | ![GitHub Repo stars](https://img.shields.io/github/stars/alibaba/spring-ai-alibaba?style=for-the-badge&label=)
-| [Spring AI Alibaba Graph](https://github.com/alibaba/spring-ai-alibaba/tree/main/spring-ai-alibaba-graph-core) | A low-level orchestration framework and runtime for building, managing, and deploying long-running, stateful agents. | ![GitHub Repo stars](https://img.shields.io/github/stars/alibaba/spring-ai-alibaba?style=for-the-badge&label=)
-| [Spring AI Alibaba Admin](https://github.com/spring-ai-alibaba/spring-ai-alibaba-admin) |  Local visualization toolkit for the development of agent applications, supporting project management, runtime visualization, tracing, and agent evaluation. | ![GitHub Repo stars](https://img.shields.io/github/stars/spring-ai-alibaba/spring-ai-alibaba-admin?style=for-the-badge&label=)
-| [Spring AI Extensions](https://github.com/spring-ai-alibaba/spring-ai-extensions) | Extended implementations for Spring AI core concepts, including DashScopeChatModel, MCP registry, etc. |  ![GitHub Repo stars](https://img.shields.io/github/stars/spring-ai-alibaba/spring-ai-extensions?style=for-the-badge&label=)
-| [Spring AI Alibaba Examples](https://github.com/spring-ai-alibaba/examples) | Spring AI Alibaba Examples. |  ![GitHub Repo stars](https://img.shields.io/github/stars/spring-ai-alibaba/examples?style=for-the-badge&label=)
-| [JManus](https://github.com/spring-ai-alibaba/jmanus) | A Java implementation of Manus built with Spring AI Alibaba, currently used in many applications within Alibaba Group. | ![GitHub Repo stars](https://img.shields.io/github/stars/spring-ai-alibaba/jmanus?style=for-the-badge&label=)
-| [DataAgent](https://github.com/spring-ai-alibaba/dataagent) | A natural language to SQL project based on Spring AI Alibaba, enabling you to query databases directly with natural language without writing complex SQL. | ![GitHub Repo stars](https://img.shields.io/github/stars/spring-ai-alibaba/dataagent?style=for-the-badge&label=)
-| [DeepResearch](https://github.com/spring-ai-alibaba/deepresearch) |  Deep Research implemented based on spring-ai-alibaba-graph. | ![GitHub Repo stars](https://img.shields.io/github/stars/spring-ai-alibaba/deepresearch?style=for-the-badge&label=)
+## Applications built with Spring AI Alibaba
 
-
-## Star History
-[![Star History Chart](https://starchart.cc/alibaba/spring-ai-alibaba.svg?variant=adaptive)](https://starchart.cc/alibaba/spring-ai-alibaba)
+- [Lynxe (formerly JManus)](https://github.com/spring-ai-alibaba/Lynxe) provides a visual workspace for building agents with prompts.
+- [DataAgent](https://github.com/spring-ai-alibaba/DataAgent) lets users query data in natural language.
+- [DeepResearch](https://github.com/spring-ai-alibaba/deepresearch) demonstrates a research agent built on graph orchestration.
